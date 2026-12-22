@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 Privacy Policy — 挑照片 PickPhoto</title>
+  <style>
+    :root { --accent: #f24d66; --bg: #f6f6f8; --card: #fff; --text: #1c1c1e; --muted: #636366; --border: rgba(0,0,0,0.08); }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f0f12; --card: #1c1c20; --text: #f5f5f7; --muted: #a1a1a6; --border: rgba(255,255,255,0.09); }
+    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    a { color: var(--accent); text-decoration: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-bottom: 24px; }
+    h1 { margin-top: 0; font-size: 28px; }
+    h2 { font-size: 18px; margin-top: 24px; }
+    p, li { font-size: 15px; color: var(--muted); }
+    strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a href="index.html">← 返回挑照片首页 / Back to PickPhoto</a></p>
+
+    <div class="card">
+      <h1>隐私政策（中文）</h1>
+      <p><strong>生效日期：</strong>2026 年 12 月 22 日</p>
+      <p><strong>「挑照片」（PickPhoto）</strong>高度重视您的个人隐私与相册安全。我们坚持以最简单、最彻底的方式保护隐私：<strong>我们不收集、不上传、不存储、不出售您的任何个人数据或照片内容。</strong></p>
+
+      <h2>1. 100% 本机离线处理</h2>
+      <ul>
+        <li>所有相似连拍归组、精确重复比对、人脸框对齐、画面清晰度评估与实况帧提取，均使用 Apple 系统原生框架（PhotoKit、Vision、AVFoundation）<strong>完全在您的 iPhone 本地运行</strong>。</li>
+        <li>您的照片、视频、人脸位置坐标、拍摄时间与地理位置元数据<strong>永远不会离开您的设备</strong>，也不会上传至任何开发者服务器或第三方云端。</li>
+      </ul>
+
+      <h2>2. 零追踪与零第三方 SDK</h2>
+      <ul>
+        <li>本应用<strong>不接入</strong>任何第三方广告 SDK、行为统计分析 SDK、崩溃上报追踪器或用户画像系统。</li>
+        <li>本应用不要求注册账号，不收集姓名、手机号、邮箱、设备广告标识符（IDFA）或精确位置信息。</li>
+      </ul>
+
+      <h2>3. 相册访问权限与数据安全</h2>
+      <ul>
+        <li>应用仅在您主动授权后访问系统照片图库（支持完整访问或“有限访问”部分照片）。</li>
+        <li>为了保护流量，后台扫描仅读取设备本地已有的缩略图，不会在后台自动下载 iCloud 原图。</li>
+        <li>所有删除操作均先暂存在「待清理篮子」，仅在您主动确认并通过 iOS 系统原生弹窗授权后，将选中项目移入系统<strong>「最近删除」</strong>相册（30 天内可随时一键恢复），应用不会绕过系统直接永久销毁您的照片。</li>
+        <li>实况封面更换采用 Apple 官方无损编辑机制，随时可在应用内或系统「照片」App 中一键复原原始封面。</li>
+      </ul>
+
+      <h2>4. 本地缓存存储</h2>
+      <p>应用仅在您设备沙盒内部保存轻量的照片索引缓存（用于加快下次打开速度）和待清理篮子状态。卸载应用后，所有本地缓存均会由 iOS 自动彻底清除。</p>
+
+      <h2>5. 联系我们</h2>
+      <p>如您对本隐私政策有任何疑问或建议，请通过 <a href="https://github.com/LoveYouMoreThanCode/pickphoto-site/issues">GitHub Issues 技术支持页</a> 与开发者联系。</p>
+    </div>
+
+    <div class="card">
+      <h1>Privacy Policy (English)</h1>
+      <p><strong>Effective Date:</strong> December 22, 2026</p>
+      <p><strong>PickPhoto (挑照片)</strong> is built on a simple privacy promise: <strong>we do not collect, transmit, store, or sell any of your personal data or photos.</strong></p>
+
+      <h2>1. 100% On-Device Processing</h2>
+      <ul>
+        <li>All burst similarity grouping, exact duplicate detection, face alignment, objective sharpness comparison, and Live Photo frame extraction run <strong>exclusively on your iPhone</strong> using Apple's native frameworks (PhotoKit, Vision, AVFoundation).</li>
+        <li>Your photos, videos, face bounding boxes, timestamps, and location metadata <strong>never leave your device</strong>.</li>
+      </ul>
+
+      <h2>2. Zero Analytics & Zero Third-Party SDKs</h2>
+      <p>PickPhoto contains no ads, no third-party analytics SDKs, no trackers, and no user account requirement.</p>
+
+      <h2>3. Photo Library Permissions & Safe Deletion</h2>
+      <ul>
+        <li>Photo library access (Full or Limited) is used solely to display, compare, and organize your media.</li>
+        <li>Background indexing reads local thumbnails only and never downloads iCloud originals in the background.</li>
+        <li>Deleting items requires explicit confirmation via Apple's native system dialog and moves items strictly to iOS <strong>Recently Deleted</strong> (recoverable for 30 days).</li>
+      </ul>
+
+      <h2>4. Contact</h2>
+      <p>If you have any questions about privacy, please reach out via <a href="https://github.com/LoveYouMoreThanCode/pickphoto-site/issues">GitHub Issues</a>.</p>
+    </div>
+  </div>
+</body>
+</html>

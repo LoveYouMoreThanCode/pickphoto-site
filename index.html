@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <title>挑照片 PickPhoto — 100% 离线连拍挑片、实况选帧与相册瘦身</title>
+  <meta name="description" content="挑照片（PickPhoto）是一款 100% 本地离线运行的 iPhone 连拍挑片、实况选帧与相册整理工具。支持双图联动同步放大、多人脸特写并排、实况无损换封面与安全最近删除。" />
+  <style>
+    :root {
+      --accent: #f24d66;
+      --accent-soft: rgba(242, 77, 102, 0.11);
+      --bg: #f6f6f8;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --muted: #636366;
+      --border: rgba(0, 0, 0, 0.07);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f0f12;
+        --card: #1c1c20;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: rgba(255, 255, 255, 0.09);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 48px; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-icon { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 3px 10px rgba(242, 77, 102, 0.25); }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 28px;
+      padding: 44px 32px; text-align: center; margin-bottom: 28px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.04);
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(28px, 5vw, 42px); letter-spacing: -0.02em; line-height: 1.2; }
+    .lead { max-width: 600px; margin: 0 auto 28px; font-size: 16px; color: var(--muted); }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 15px;
+      text-decoration: none; transition: opacity .15s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .privacy-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px 28px; display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; flex-wrap: wrap;
+    }
+    footer { text-align: center; margin-top: 48px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="index.html"><img class="brand-icon" src="icon.png" alt="PickPhoto" />挑照片 · PickPhoto</a>
+      <div class="nav-links">
+        <a href="privacy.html">隐私政策 Privacy</a>
+        <a href="support.html">技术支持 Support</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">100% 本地离线 · 零广告 · 零隐私上传</div>
+      <h1>把连拍挑片和实况选帧<br />变成一件轻松愉悦的事</h1>
+      <p class="lead">
+        专为 iPhone 相册打造。自动把同一时刻的连拍聚成一组，提供双图联动同步放大、多人脸特写并排、实况展开选帧与无损换封面，顺手清理精确重复、截图录屏与超大视频。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="support.html">查看使用指南与常见问题</a>
+        <a class="btn btn-secondary" href="privacy.html">阅读隐私承诺</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>双图联动 · 多人脸特写</h3>
+        <p>任选两张连拍并排对比，双指或双击同步放大同一处细节；合照支持一键切换「人物 1 / 人物 2 脸部特写」，告别闭眼和虚焦。</p>
+      </div>
+      <div class="card">
+        <h3>实况选帧 · 无损换封面</h3>
+        <p>把 3 秒 Live Photo 自动展开成高清帧，自动找出更清晰瞬间，支持另存静态、仅留静态，或无损替换实况封面并随时一键复原。</p>
+      </div>
+      <div class="card">
+        <h3>统一手势 · 零误删安全篮</h3>
+        <p>全 App 统一左右翻看、上滑待清理、下滑保留。所有废片先进入「待清理篮子」支持大图复核，确认后仅移入系统「最近删除」，30 天可随时找回。</p>
+      </div>
+    </section>
+
+    <section class="privacy-box">
+      <div>
+        <strong style="font-size:16px;">你的照片永远只属于你的 iPhone</strong>
+        <p style="margin:4px 0 0; font-size:14px; color:var(--muted);">
+          PickPhoto 不申请联网上传照片，不嵌入任何第三方追踪或广告 SDK，扫描仅读取本地缩略图，不消耗 iCloud 流量。
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="privacy.html">查看完整隐私政策</a>
+    </section>
+
+    <footer>
+      <p>© 2026 PickPhoto (挑照片) · <a href="privacy.html">隐私政策</a> · <a href="support.html">技术支持</a></p>
+    </footer>
+  </div>
+</body>
+</html>
