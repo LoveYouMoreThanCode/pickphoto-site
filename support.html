@@ -3,28 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>技术支持与常见问题 Support — 挑照片 PickPhoto</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <title>技术支持与问题反馈 Support — 挑照片 PickPhoto</title>
   <style>
-    :root { --accent: #f24d66; --bg: #f6f6f8; --card: #fff; --text: #1c1c1e; --muted: #636366; --border: rgba(0,0,0,0.08); }
+    :root { --accent: #f24d66; --accent-soft: rgba(242, 77, 102, 0.11); --bg: #f6f6f8; --card: #fff; --field: #f7f7f9; --text: #1c1c1e; --muted: #636366; --border: rgba(0,0,0,0.09); --ok-bg: rgba(52, 199, 89, 0.13); --ok-fg: #1d8a3b; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #0f0f12; --card: #1c1c20; --text: #f5f5f7; --muted: #a1a1a6; --border: rgba(255,255,255,0.09); }
+      :root { --bg: #0f0f12; --card: #1c1c20; --field: #26262b; --text: #f5f5f7; --muted: #a1a1a6; --border: rgba(255,255,255,0.11); --ok-bg: rgba(48, 209, 88, 0.16); --ok-fg: #4cd964; }
     }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
     .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
     a { color: var(--accent); text-decoration: none; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-bottom: 20px; }
-    h1 { margin-top: 0; font-size: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 28px 30px; margin-bottom: 20px; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
     h2 { font-size: 17px; margin: 22px 0 6px; }
     p, li { font-size: 15px; color: var(--muted); margin-top: 4px; }
     strong { color: var(--text); }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .form-grid { display: grid; gap: 14px; margin-top: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; font: inherit; font-size: 15px; color: var(--text);
+      background: var(--field); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 14px; outline: none; transition: border-color .15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 110px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 22px; border-radius: 999px; border: none; cursor: pointer;
+      font: inherit; font-size: 15px; font-weight: 600; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent); }
+    .btn-subtle { background: var(--field); color: var(--text); border: 1px solid var(--border); font-size: 14px; padding: 8px 14px; }
+    .sent-banner {
+      display: none; padding: 14px 16px; border-radius: 16px;
+      background: var(--ok-bg); color: var(--ok-fg); font-size: 14px; font-weight: 600;
+      margin: 14px 0 6px;
+    }
+    .email-bar {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 14px; color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <p><a href="index.html">← 返回挑照片首页 / Back to PickPhoto</a></p>
 
+    <div class="card" id="feedback">
+      <div class="pill">无需注册或登录 · 直达开发者邮箱</div>
+      <h1>问题反馈与建议 · Feedback</h1>
+      <p>使用中遇到任何小问题或有想要的新功能，直接在这里留言即可（无需 GitHub 或任何账号）。</p>
+
+      <div id="sentBanner" class="sent-banner">
+        ✓ 感谢你的反馈！消息已发送至开发者邮箱，我们会尽快查看并持续优化。
+      </div>
+
+      <form class="form-grid" action="https://formsubmit.co/fanwei0512@qq.com" method="POST">
+        <input type="hidden" name="_subject" value="[挑照片 PickPhoto] 用户在线反馈" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://loveyoumorethancode.github.io/pickphoto-site/support.html?sent=1#feedback" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="row-2">
+          <div>
+            <label for="category">反馈类型 / Type</label>
+            <select id="category" name="反馈类型">
+              <option value="体验建议 / 新功能">体验建议 / 新功能</option>
+              <option value="遇到 Bug / 异常">遇到 Bug / 异常</option>
+              <option value="使用咨询">使用咨询</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div>
+            <label for="device">机型与系统（选填）/ Device &amp; iOS</label>
+            <input id="device" name="机型与系统" type="text" placeholder="例如：iPhone 15 Pro · iOS 18" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message">具体描述 / Message *</label>
+          <textarea id="message" name="反馈内容" required placeholder="请描述你遇到的问题或想增加的功能，越具体越容易第一时间改进…"></textarea>
+        </div>
+
+        <div>
+          <label for="contact">方便回复你的邮箱（选填）/ Your Email (Optional)</label>
+          <input id="contact" name="联系邮箱" type="email" placeholder="选填，如果需要开发者回复你进展" />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">提交反馈</button>
+          <a class="btn btn-secondary" href="mailto:fanwei0512@qq.com?subject=%5B%E6%8C%91%E7%85%A7%E7%89%87%20PickPhoto%5D%20%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88">改用系统邮件发送</a>
+        </div>
+      </form>
+
+      <div class="email-bar">
+        <span>也可以直接发邮件至：<strong>fanwei0512@qq.com</strong></span>
+        <button type="button" class="btn btn-subtle" id="copyEmailBtn" onclick="copyEmail()">复制邮箱</button>
+      </div>
+    </div>
+
     <div class="card">
-      <h1>技术支持与常见问题 · Support &amp; FAQ</h1>
+      <h1>常见问题 · FAQ</h1>
 
       <h2>Q1：怎么操作最快最顺手？</h2>
       <p>全 App 遵循统一手势规范：<strong>左右滑动</strong>翻看上一张/下一张，<strong>向上滑动</strong>放入待清理篮子，<strong>向下滑动</strong>标记保留；在连拍与实况的「双图联动」模式下，双指或双击可同步放大对比两张图的同一位置，人像照片还支持一键切换「脸部特写 / 人物 1 / 人物 2」。</p>
@@ -42,9 +128,26 @@
       <h2>Q4：为什么部分照片没有参与相似连拍扫描？</h2>
       <p>如果您的 iPhone 开启了「优化 iPhone 储存空间」，部分很久以前的照片可能仅保存在 iCloud 云端、本机没有缓存缩略图。为避免偷跑流量，挑照片后台扫描会自动跳过纯云端占位照片，并在首页诚实提示跳过的数量。</p>
 
-      <h2>Q5：如何联系开发者反馈问题或建议？</h2>
-      <p>欢迎前往 <a href="https://github.com/LoveYouMoreThanCode/pickphoto-site/issues">GitHub Issues 问题反馈页面</a> 提交您的问题、机型、iOS 版本或功能建议，我们会尽快回复并持续迭代。</p>
+      <h2>Q5：需要联网才能用吗？</h2>
+      <p>完全不需要！所有连拍聚类、清晰度评估、人脸框对齐与重复比对都在您的 iPhone 本地完成，即使在手机系统设置里关闭本应用的无线数据权限，本地照片的整理与清理依然 100% 正常可用（仅当您手动点开纯 iCloud 云端照片查看原图时才需系统下载原画）。</p>
     </div>
   </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get("sent") === "1") {
+      document.getElementById("sentBanner").style.display = "block";
+    }
+    function copyEmail() {
+      var btn = document.getElementById("copyEmailBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("fanwei0512@qq.com").then(function() {
+          btn.textContent = "✓ 已复制";
+          setTimeout(function() { btn.textContent = "复制邮箱"; }, 2200);
+        });
+      } else {
+        window.prompt("复制开发者反馈邮箱：", "fanwei0512@qq.com");
+      }
+    }
+  </script>
 </body>
 </html>
